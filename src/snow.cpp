@@ -31,6 +31,12 @@
 #include "snow.h"
 #include <time.h>
 
+#include <boost/function.hpp>
+#include <boost/bind/bind.hpp>
+
+using namespace boost::placeholders;
+
+
 static CompString pname ("snow");
 
 COMPIZ_PLUGIN_20090315 (snow, SnowPluginVTable);
@@ -59,7 +65,7 @@ static inline void debugWindow(CompScreen *s, CompWindow * w, int all) {
 static inline bool
 isForcedWindow(const CompMatch &m, const CompWindow *w)
 {
-	return m.evaluate(w);
+    return m.evaluate(w);
     //return strstr(w->resName().c_str(), "screensaver") != NULL;
 }
 
@@ -680,7 +686,8 @@ SnowScreen::optionChanged (CompOption            *options,
 }
 
 SnowScreen::SnowScreen (CompScreen *screen) :
-    PluginClassHandler <SnowScreen, CompScreen> (screen), 
+    PluginClassHandler <SnowScreen, CompScreen> (screen),
+    SnowOptions (),
     s (screen),
     cScreen (CompositeScreen::get (screen)),
     gScreen (GLScreen::get (screen)),
