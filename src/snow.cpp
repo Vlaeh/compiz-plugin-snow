@@ -222,13 +222,9 @@ SnowScreen::setupDisplayList ()
     glNewList (displayList, GL_COMPILE);
     glBegin (GL_QUADS);
 
-    glColor4f (snowColorRed, snowColorGreen, snowColorBlue, snowColorOpacity);
     glVertex3f (0, 0, -0.0);
-    glColor4f (snowColorRed, snowColorGreen, snowColorBlue, snowColorOpacity);
     glVertex3f (0, snowSize, -0.0);
-    glColor4f (snowColorRed, snowColorGreen, snowColorBlue, snowColorOpacity);
     glVertex3f (snowSize, snowSize, -0.0);
-    glColor4f (snowColorRed, snowColorGreen, snowColorBlue, snowColorOpacity);
     glVertex3f (snowSize, 0, -0.0);
 
     glEnd ();
@@ -239,8 +235,7 @@ void
 SnowScreen::beginRendering (const CompWindow *win, const CompRegion &region)
 {
     if (useBlending) {
-        if (! snowColorForced)
-            glBlendFunc (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBlendFunc (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glEnable (GL_BLEND);
     }
 
@@ -251,9 +246,6 @@ SnowScreen::beginRendering (const CompWindow *win, const CompRegion &region)
         setupDisplayList ();
         displayListNeedsUpdate = false;
     }
-
-    if (snowColorForced)
-        glColor4f (snowColorRed, snowColorGreen, snowColorBlue, snowColorOpacity);
 
     if (snowTexturesLoaded && useTextures)
     {
@@ -651,22 +643,6 @@ SnowScreen::optionChanged (CompOption            *options,
         useTextures = optionGetUseTextures();
     }
     break;
-    case SnowOptions::SnowColorForced:
-    {
-        snowColorForced = optionGetSnowColorForced();
-        updateSnowTextures ();
-        displayListNeedsUpdate = true;
-    }
-    break;
-    case SnowOptions::SnowColor:
-    {
-        unsigned short* snowColor = optionGetSnowColor();
-        snowColorRed = ((float) snowColor[0])/0xffff;
-        snowColorGreen = ((float) snowColor[1])/0xffff; 
-        snowColorBlue = ((float) snowColor[2])/0xffff;
-        snowColorOpacity = ((float) snowColor[3])/0xffff;
-    }
-    break;
     case SnowOptions::SnowEnabled:
     {
         active = optionGetSnowEnabled();
@@ -710,15 +686,9 @@ SnowScreen::SnowScreen (CompScreen *screen) :
     active (optionGetSnowEnabled ()),
     snowTexNFiles (0),
     snowTexturesLoaded (0),
-    snowTex(NULL),
-    snowColorForced (optionGetSnowColorForced ()),
-    snowColorRed (0),
-    snowColorGreen (0),
-    snowColorBlue (0),
-    snowColorOpacity (0)
+    snowTex(NULL)
 {
     // Init
-    optionChanged(NULL, SnowOptions::SnowColor);
 
     CompOption::Value::Vector texOpt = optionGetSnowTextures ();
     snowTexNFiles = texOpt.size();
@@ -767,8 +737,6 @@ SnowScreen::SnowScreen (CompScreen *screen) :
     optionSetUseBlendingNotify (boost::bind (&SnowScreen::optionChanged, this, _1, _2));
     optionSetUseTexturesNotify (boost::bind (&SnowScreen::optionChanged, this, _1, _2));
     optionSetSnowTexturesNotify(boost::bind (&SnowScreen::optionChanged, this, _1, _2));
-    optionSetSnowColorNotify(boost::bind (&SnowScreen::optionChanged, this, _1, _2));
-    optionSetSnowColorForcedNotify(boost::bind (&SnowScreen::optionChanged, this, _1, _2));
     optionSetSnowToggleKeyInitiate (boost::bind (&SnowScreen::snowToggle, this));
     optionSetSnowToggleDisplayModeInitiate (boost::bind (&SnowScreen::snowToggleDisplayMode, this));
     optionSetSnowForcedOverWindowNotify(boost::bind (&SnowScreen::optionChanged, this, _1, _2));

@@ -131,7 +131,7 @@
 		  <hints>file;image;</hints>
 		  <type>string</type>
 		  <default>
-			<value>snowflake.png</value>
+			<value>.compiz-1/snow/images/snowflake.png</value>
 		  </default>
 		</option>
 	  </group>
@@ -161,33 +161,18 @@
 		  <_long>Enables textured snowflakes. If not selected, color gradients are used.</_long>
 		  <default>true</default>
 		</option>
-		<option name="snow_color_forced" type="bool">
-		  <_short>Override snow texture colors</_short>
-		  <_long>Override snow texture colors: after unchecking, compiz must be restarted for changes to be applied.</_long>
-		  <default>false</default>
-		</option>
-		<option name="snow_color" type="color">
-		  <_short>Color</_short>
-		  <_long>Color of snow to apply by default</_long>
-		  <default>
-			<red>0x0000</red>
-			<green>0x0000</green>
-			<blue>0x0000</blue>
-            <alpha>0x7fff</alpha>
-		  </default>
-		</option>
 	  </group>
 	  <group>
 		<_short>Key Bindings</_short>
 		<option name="snow_toggle_key" type="key">
 		  <_short>Snow Toggle Display</_short>
 		  <_long>Toggle display snow key</_long>
-		  <default>&lt;Super&gt;F3</default>
+		  <default>&lt;Shift&gt;&lt;Control&gt;&lt;Alt&gt;F3</default>
 		</option>
 		<option name="snow_toggle_display_mode" type="key">
 		  <_short>Snow Toggle Display Mode</_short>
 		  <_long>Toggle display mode used</_long>
-		  <default>&lt;Super&gt;F4</default>
+		  <default>&lt;Shift&gt;&lt;Control&gt;&lt;Alt&gt;F4</default>
 		</option>
 	  </group>
 	</options>
